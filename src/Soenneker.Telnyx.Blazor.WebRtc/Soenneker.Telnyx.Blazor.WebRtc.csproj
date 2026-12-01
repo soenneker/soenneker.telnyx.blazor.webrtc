@@ -50,7 +50,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Semaphores" Version="11.0.40" />
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.146" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.147" />
         <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.478" />
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.11" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1868" />
