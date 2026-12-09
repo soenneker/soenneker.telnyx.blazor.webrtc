@@ -51,7 +51,7 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Semaphores" Version="11.0.46" />
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.155" />
-        <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.480" />
+        <PackageReference Include="Soenneker.Blazor.Extensions.EventCallback" Version="11.0.481" />
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.15" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1912" />
         <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.123" PrivateAssets="all" />
