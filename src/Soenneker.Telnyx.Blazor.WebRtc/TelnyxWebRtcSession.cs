@@ -125,9 +125,9 @@ public sealed partial class TelnyxWebRtcSession : ITelnyxWebRtcSession
             snapshot = new TelnyxSessionEvent { Name = "error", ConnectionState = State,
                 Error = new TelnyxWebRtcError { Name = "InvalidSdkPayload", Message = "Unable to decode SDK event." } };
         }
-        var handlers = EventReceived?.GetInvocationList();
+        Func<TelnyxSessionEvent, Task>? handlers = EventReceived;
         if (handlers is null) return;
-        foreach (Func<TelnyxSessionEvent, Task> handler in handlers)
+        foreach (Func<TelnyxSessionEvent, Task> handler in Delegate.EnumerateInvocationList(handlers))
         {
             if (_disposed) return;
             try { await handler(snapshot); }
