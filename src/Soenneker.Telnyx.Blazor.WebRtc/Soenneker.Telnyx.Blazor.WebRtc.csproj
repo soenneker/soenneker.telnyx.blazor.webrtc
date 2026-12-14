@@ -57,6 +57,6 @@
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1954" />
         <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.155" PrivateAssets="all" />
         <PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.183" />
-        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2856" />
+        <PackageReference Include="Soenneker.Utils.Json" Version="11.0.2857" />
     </ItemGroup>
 </Project>
