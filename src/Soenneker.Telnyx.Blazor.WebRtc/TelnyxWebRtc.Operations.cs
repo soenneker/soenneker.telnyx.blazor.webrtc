@@ -73,6 +73,12 @@ public partial class TelnyxWebRtc
     public ValueTask Login(TelnyxLoginOptions? options = null, CancellationToken cancellationToken = default) => Session.Login(options, cancellationToken);
     public ValueTask Logout(CancellationToken cancellationToken = default) => Session.Logout(cancellationToken);
     public ValueTask<bool> HasActiveCall(CancellationToken cancellationToken = default) => Session.HasActiveCall(cancellationToken);
+    public ValueTask<bool> PrepareConnection(TelnyxConnectionOptions? options = null, CancellationToken cancellationToken = default) =>
+        Session.PrepareConnection(options, cancellationToken);
+
+    public ValueTask<IAsyncDisposable> KeepConnectionWarm(TelnyxConnectionOptions? options = null, int? intervalMs = null, CancellationToken cancellationToken = default) =>
+        Session.KeepConnectionWarm(options, intervalMs, cancellationToken);
+
     public ValueTask<TelnyxWebRtcInfo?> GetWebRtcInfo(CancellationToken cancellationToken = default) => Session.GetWebRtcInfo(cancellationToken);
     public ValueTask<TelnyxPreCallDiagnosisReport?> RunPreCallDiagnosis(TelnyxPreCallDiagnosisOptions options, CancellationToken cancellationToken = default) => Session.RunPreCallDiagnosis(options, cancellationToken);
     public ValueTask<TelnyxWebRtcCall?> GetCurrentCall(CancellationToken cancellationToken = default) => Session.GetCurrentCall(cancellationToken);

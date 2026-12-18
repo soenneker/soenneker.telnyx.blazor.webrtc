@@ -24,8 +24,8 @@ public sealed partial class TelnyxWebRtcInterop : ITelnyxWebRtcInterop
 
     private const string _modulePath = "./_content/Soenneker.Telnyx.Blazor.WebRtc/js/interop/telnyxwebrtcinterop.min.js";
     private const string _localScriptPath = "_content/Soenneker.Telnyx.Blazor.WebRtc/js/bundle.js";
-    private const string _cdnScriptPath = "https://cdn.jsdelivr.net/npm/@telnyx/webrtc@2.28.0/lib/bundle.js";
-    private const string _cdnScriptIntegrity = "sha256-Hyboisb3nnz/NjDcNRQBpCU/weanORlXs27KQGRB164=";
+    private const string _cdnScriptPath = "https://cdn.jsdelivr.net/npm/@telnyx/webrtc@2.29.0/lib/bundle.js";
+    private const string _cdnScriptIntegrity = "sha256-G4wn8S0a5vMP36MbRBuzdyqhNghLIRdzheRGacAEFjQ=";
 
     private bool _useCdn = true;
     private bool? _initializedUseCdn;

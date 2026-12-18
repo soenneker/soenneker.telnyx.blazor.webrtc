@@ -67,6 +67,12 @@ public sealed partial class TelnyxWebRtcSession
     public ValueTask Login(TelnyxLoginOptions? options = null, CancellationToken cancellationToken = default) => SdkExecute((Interop: TelnyxWebRtcInterop, options), static (state, id, ct) => state.Interop.Login(id, state.options, ct), cancellationToken);
     public ValueTask Logout(CancellationToken cancellationToken = default) => SdkExecute(TelnyxWebRtcInterop, static (interop, id, ct) => interop.Logout(id, ct), cancellationToken);
     public ValueTask<bool> HasActiveCall(CancellationToken cancellationToken = default) => SdkExecute(TelnyxWebRtcInterop, static (interop, id, ct) => interop.HasActiveCall(id, ct), cancellationToken);
+    public ValueTask<bool> PrepareConnection(TelnyxConnectionOptions? options = null, CancellationToken cancellationToken = default) =>
+        TelnyxWebRtcInterop.PrepareConnection(options, cancellationToken);
+
+    public ValueTask<IAsyncDisposable> KeepConnectionWarm(TelnyxConnectionOptions? options = null, int? intervalMs = null, CancellationToken cancellationToken = default) =>
+        TelnyxWebRtcInterop.KeepConnectionWarm(options, intervalMs, cancellationToken);
+
     public async ValueTask<TelnyxWebRtcInfo?> GetWebRtcInfo(CancellationToken cancellationToken = default) => DeserializeNullable<TelnyxWebRtcInfo>(await TelnyxWebRtcInterop.WebRtcInfo(cancellationToken));
     public async ValueTask<TelnyxPreCallDiagnosisReport?> RunPreCallDiagnosis(TelnyxPreCallDiagnosisOptions options, CancellationToken cancellationToken = default) => DeserializeNullable<TelnyxPreCallDiagnosisReport>(await TelnyxWebRtcInterop.RunPreCallDiagnosis(options, cancellationToken));
     public async ValueTask<TelnyxWebRtcCall?> GetCurrentCall(CancellationToken cancellationToken = default) => DeserializeNullable<TelnyxWebRtcCall>(await SdkExecute(TelnyxWebRtcInterop, static (interop, id, ct) => interop.GetCurrentCall(id, ct), cancellationToken));

@@ -378,6 +378,8 @@ function normalizeCall(call) {
         callControlId: ids.telnyxCallControlId ?? options.telnyxCallControlId,
         sessionId: ids.telnyxSessionId ?? options.telnyxSessionId,
         legId: ids.telnyxLegId ?? options.telnyxLegId,
+        linkTo: options.linkTo,
+        preferredCodecs: options.preferred_codecs,
         clientState: options.clientState,
         audio: options.audio,
         video: options.video,
@@ -699,6 +701,16 @@ export function logout(elementId) {
 
 export function hasActiveCall(elementId) {
     return requireClient(elementId).hasActiveCall() ?? false;
+}
+
+export function prepareConnection(optionsJson) {
+    return TelnyxWebRTC.TelnyxRTC.prepareConnection(parseOptionalJson(optionsJson) ?? {});
+}
+
+export function keepConnectionWarm(optionsJson, intervalMs) {
+    const options = parseOptionalJson(optionsJson) ?? {};
+    if (intervalMs != null) options.intervalMs = intervalMs;
+    return { stop: TelnyxWebRTC.TelnyxRTC.keepConnectionWarm(options) };
 }
 
 export function webRtcInfo() {

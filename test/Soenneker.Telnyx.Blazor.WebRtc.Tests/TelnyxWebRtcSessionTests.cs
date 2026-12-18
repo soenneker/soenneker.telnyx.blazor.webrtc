@@ -87,9 +87,11 @@ public class TelnyxWebRtcSessionTests
         session.EventReceived += _ => throw new InvalidOperationException("application failure");
         session.EventReceived += value => { received = value; return Task.CompletedTask; };
         await session.HandleTelnyxEvent("connectionState", "registered");
-        await session.HandleTelnyxEvent("error", """{"error":{"code":1001,"message":"denied","solutions":["allow microphone"]},"callId":"call","sessionId":"session","recoverable":true}""");
+        await session.HandleTelnyxEvent("error", """{"error":{"code":1001,"originalError":{"code":403,"message":"Forbidden"},"message":"denied","solutions":["allow microphone"]},"callId":"call","sessionId":"session","recoverable":true}""");
         await Assert.That(received!.ConnectionState).IsEqualTo(TelnyxConnectionState.Registered);
         await Assert.That(received.Error!.CallId).IsEqualTo("call");
+        await Assert.That(received.Error.OriginalError!.Value.GetProperty("code").GetInt32()).IsEqualTo(403);
+        await Assert.That(received.Error.OriginalError.Value.GetProperty("message").GetString()).IsEqualTo("Forbidden");
         await Assert.That(received.Error.Recoverable).IsTrue();
         await Assert.That(received.RawPayload).IsNull();
     }

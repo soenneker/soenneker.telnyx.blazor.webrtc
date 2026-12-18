@@ -62,7 +62,7 @@ public sealed class TelnyxClientInitOptions
     public TelnyxEnvironment Environment { get; set; } = TelnyxEnvironment.Production;
 
     /// <summary>
-    /// The Telnyx region to connect to.
+    /// The signaling region. See <see cref="TelnyxRegion"/> for supported values.
     /// </summary>
     [JsonPropertyName("region")]
     public string? Region { get; set; }

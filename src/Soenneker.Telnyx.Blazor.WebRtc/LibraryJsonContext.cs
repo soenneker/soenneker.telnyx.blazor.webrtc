@@ -21,6 +21,7 @@ namespace Soenneker.Telnyx.Blazor.WebRtc;
 [JsonSerializable(typeof(TelnyxAnswerOptions))]
 [JsonSerializable(typeof(TelnyxAudioSettings))]
 [JsonSerializable(typeof(TelnyxCallOptions))]
+[JsonSerializable(typeof(TelnyxConnectionOptions))]
 [JsonSerializable(typeof(TelnyxClientOptions))]
 [JsonSerializable(typeof(TelnyxFunctionCallOutput))]
 [JsonSerializable(typeof(TelnyxHangupOptions))]
@@ -46,8 +47,16 @@ namespace Soenneker.Telnyx.Blazor.WebRtc;
 [JsonSerializable(typeof(object[]))]
 internal partial class LibraryJsonContext : JsonSerializerContext
 {
+    // The JSON source generator cannot see converters emitted by EnumValues in the same compilation.
+    private static readonly LibraryJsonContext _configured;
+
+    static LibraryJsonContext() => _configured = new(new JsonSerializerOptions(Default.Options)
+    {
+        Converters = { new Enums.TelnyxRegionJsonConverter() }
+    });
+
     internal static JsonTypeInfo<T> Get<T>() =>
-        (JsonTypeInfo<T>)(Default.GetTypeInfo(typeof(T)) ?? throw new NotSupportedException($"No generated JSON metadata for {typeof(T)}."));
+        (JsonTypeInfo<T>)(_configured.GetTypeInfo(typeof(T)) ?? throw new NotSupportedException($"No generated JSON metadata for {typeof(T)}."));
 
     internal static JsonSerializerOptions WithContext(JsonSerializerContext? additionalContext)
     {

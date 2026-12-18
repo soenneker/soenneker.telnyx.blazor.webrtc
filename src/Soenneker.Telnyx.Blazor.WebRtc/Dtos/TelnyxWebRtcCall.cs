@@ -119,6 +119,10 @@ public sealed class TelnyxWebRtcCall
     [JsonPropertyName("callControlId")]
     public string? CallControlId { get; set; }
 
+    /// <summary>Call control ID of an existing call whose media instance the outbound call should share.</summary>
+    [JsonPropertyName("linkTo")]
+    public string? LinkTo { get; set; }
+
     /// <summary>
     /// Indicates whether the call is using stereo audio.
     /// </summary>

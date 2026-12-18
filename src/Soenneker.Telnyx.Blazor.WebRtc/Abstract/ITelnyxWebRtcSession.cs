@@ -290,6 +290,15 @@ public interface ITelnyxWebRtcSession : IAsyncDisposable
     ValueTask Logout(CancellationToken cancellationToken = default);
     /// <summary>Performs the HasActiveCall operation for this session.</summary>
     ValueTask<bool> HasActiveCall(CancellationToken cancellationToken = default);
+    /// <summary>Warms the signaling endpoint without logging in. Returns false if the request fails.</summary>
+    ValueTask<bool> PrepareConnection(TelnyxConnectionOptions? options = null, CancellationToken cancellationToken = default);
+
+    /// <summary>Warms the endpoint immediately and periodically. Dispose the returned handle to stop.</summary>
+    /// <param name="options">Endpoint settings. Omit for the SDK default endpoint.</param>
+    /// <param name="intervalMs">Refresh interval in milliseconds. The SDK defaults to 50000 and enforces a minimum of 1000.</param>
+    /// <param name="cancellationToken">Cancels initialization before the timer starts.</param>
+    ValueTask<IAsyncDisposable> KeepConnectionWarm(TelnyxConnectionOptions? options = null, int? intervalMs = null, CancellationToken cancellationToken = default);
+
     /// <summary>Performs the GetWebRtcInfo operation for this session.</summary>
     ValueTask<TelnyxWebRtcInfo?> GetWebRtcInfo(CancellationToken cancellationToken = default);
     /// <summary>Performs the RunPreCallDiagnosis operation for this session.</summary>

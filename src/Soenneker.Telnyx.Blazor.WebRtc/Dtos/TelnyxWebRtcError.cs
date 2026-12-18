@@ -8,6 +8,10 @@ namespace Soenneker.Telnyx.Blazor.WebRtc.Dtos;
 /// </summary>
 public sealed class TelnyxWebRtcError
 {
+    /// <summary>Underlying SDK error, including the original server code and message when supplied.</summary>
+    [JsonPropertyName("originalError")]
+    public JsonElement? OriginalError { get; set; }
+
     [JsonPropertyName("code")] public JsonElement? Code { get; set; }
     [JsonPropertyName("description")] public string? Description { get; set; }
     [JsonPropertyName("causes")] public string[]? Causes { get; set; }

@@ -20,6 +20,10 @@ public sealed class TelnyxCallOptions
     [JsonPropertyName("destinationNumber")]
     public string? DestinationNumber { get; set; }
 
+    /// <summary>Call control ID of an existing call whose media instance the outbound call should share.</summary>
+    [JsonPropertyName("linkTo")]
+    public string? LinkTo { get; set; }
+
     /// <summary>
     /// Display name for the caller (outgoing).
     /// </summary>
