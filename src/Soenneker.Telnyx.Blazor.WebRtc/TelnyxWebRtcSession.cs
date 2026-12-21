@@ -14,6 +14,10 @@ namespace Soenneker.Telnyx.Blazor.WebRtc;
 
 public sealed partial class TelnyxWebRtcSession : ITelnyxWebRtcSession
 {
+    private static readonly Action<ILogger, string?, string?, long, int, Exception?> _logDiagnostic =
+        LoggerMessage.Define<string?, string?, long, int>(LogLevel.Information, default,
+            "Telnyx {EventName}: {ConnectionState}; elapsed {ElapsedMilliseconds}ms; reconnects {ReconnectAttempts}");
+
     private readonly ITelnyxWebRtcInterop TelnyxWebRtcInterop;
     private readonly ILogger<TelnyxWebRtcSession> _logger;
     private readonly AsyncSemaphore _lifecycle = new(1);
@@ -85,7 +89,12 @@ public sealed partial class TelnyxWebRtcSession : ITelnyxWebRtcSession
         TelnyxSessionEvent snapshot;
         try
         {
-            if (eventName == "connectionState" && Enum.TryParse(jsonArgs.Trim('"'), true, out TelnyxConnectionState state)) State = state;
+            if (eventName == "connectionState" && Enum.TryParse(jsonArgs.AsSpan().Trim('"'), true, out TelnyxConnectionState state))
+                State = state;
+
+            if (EventReceived is null && (eventName != "diagnostic" || _options?.EnableDiagnostics != true))
+                return;
+
             JsonElement? data = null;
             if (!string.IsNullOrEmpty(jsonArgs))
             {
@@ -94,7 +103,7 @@ public sealed partial class TelnyxWebRtcSession : ITelnyxWebRtcSession
             }
             TelnyxNotification? notification = null;
             if ((eventName == "notification" || eventName.StartsWith("call", StringComparison.Ordinal)) && data?.ValueKind == JsonValueKind.Object)
-                notification = JsonSerializer.Deserialize(jsonArgs, LibraryJsonContext.Get<TelnyxNotification>());
+                notification = JsonSerializer.Deserialize(data.Value, LibraryJsonContext.Get<TelnyxNotification>());
             TelnyxWebRtcError? error = notification?.Error;
             if (eventName.Contains("error", StringComparison.OrdinalIgnoreCase) && data is { ValueKind: JsonValueKind.Object } element)
             {
@@ -117,8 +126,7 @@ public sealed partial class TelnyxWebRtcSession : ITelnyxWebRtcSession
                 RawPayload = _options?.EnableRawEvents == true ? jsonArgs : null, LegacyPayload = jsonArgs
             };
             if (_options?.EnableDiagnostics == true && diagnostic != null)
-                _logger.LogInformation("Telnyx {EventName}: {ConnectionState}; elapsed {ElapsedMilliseconds}ms; reconnects {ReconnectAttempts}",
-                    diagnostic.Name, diagnostic.State, diagnostic.ElapsedMilliseconds, diagnostic.ReconnectAttempts);
+                _logDiagnostic(_logger, diagnostic.Name, diagnostic.State, diagnostic.ElapsedMilliseconds, diagnostic.ReconnectAttempts, null);
         }
         catch (JsonException)
         {

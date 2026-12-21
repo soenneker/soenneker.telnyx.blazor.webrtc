@@ -12,6 +12,17 @@ public class TelnyxWebRtcSessionTests
     private static TelnyxClientOptions Options() => new() { InitOptions = new() { LoginToken = "test-token" }, UseCdn = false };
 
     [Test]
+    public async Task ConnectionStateUpdatesWithoutSubscribers()
+    {
+        var (interop, _) = RecordingInterop.Create();
+        await using var session = new TelnyxWebRtcSession(interop, NullLogger<TelnyxWebRtcSession>.Instance);
+        await session.HandleTelnyxEvent("connectionState", "\"Registered\"");
+        await Assert.That(session.State).IsEqualTo(TelnyxConnectionState.Registered);
+        await session.HandleTelnyxEvent("connectionState", "disconnected");
+        await Assert.That(session.State).IsEqualTo(TelnyxConnectionState.Disconnected);
+    }
+
+    [Test]
     public async Task ConcurrentInitializeCreatesOneClientAndSnapshotsOptions()
     {
         var (interop, recorder) = RecordingInterop.Create();
